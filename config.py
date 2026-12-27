@@ -96,9 +96,17 @@ class AppSettings:
 
 
 def get_gemini_api_key() -> str | None:
-    """Return Gemini API key from environment without logging or exposing it."""
+    """Return Gemini API key from environment or Streamlit secrets without logging it."""
     key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-    if key and key.strip() and "your_" not in key.lower():
+    if not key:
+        try:
+            import streamlit as st
+
+            if hasattr(st, "secrets"):
+                key = st.secrets.get("GEMINI_API_KEY") or st.secrets.get("GOOGLE_API_KEY")
+        except Exception:
+            key = None
+    if key and isinstance(key, str) and key.strip() and "your_" not in key.lower():
         return key.strip()
     return None
 

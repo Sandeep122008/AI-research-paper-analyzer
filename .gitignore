@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+data/uploaded_papers/*.pdf
+data/processed/
+!data/processed/.gitkeep
+!data/uploaded_papers/.gitkeep
+!data/evaluation_dataset/sample_eval_dataset.json
+.streamlit/secrets.toml

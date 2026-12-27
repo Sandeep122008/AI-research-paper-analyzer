@@ -1,0 +1,51 @@
+{
+  "dataset_name": "sample_eval_dataset",
+  "count": 5,
+  "samples": [
+    {
+      "sample_id": "eval_001",
+      "question": "What problem does the Transformer architecture solve compared to recurrent neural networks?",
+      "ground_truth": "The Transformer eliminates recurrence and relies entirely on self-attention mechanisms, enabling significantly more parallelization during training and better modeling of long-range dependencies.",
+      "answer": "",
+      "contexts": [],
+      "relevant_keywords": ["self-attention", "recurrence", "parallelization", "long-range"],
+      "source_paper": "Attention Is All You Need"
+    },
+    {
+      "sample_id": "eval_002",
+      "question": "How is scaled dot-product attention mathematically computed?",
+      "ground_truth": "Scaled dot-product attention computes softmax((Q K^T) / sqrt(d_k)) V, scaling the dot products by 1/sqrt(d_k) to prevent softmax saturation for large dimensions.",
+      "answer": "",
+      "contexts": [],
+      "relevant_keywords": ["softmax", "sqrt", "d_k", "query", "key", "value"],
+      "source_paper": "Attention Is All You Need"
+    },
+    {
+      "sample_id": "eval_003",
+      "question": "Why does Retrieval-Augmented Generation (RAG) reduce hallucination in language models?",
+      "ground_truth": "RAG combines a parametric language model with a non-parametric external retrieval index so generated answers are grounded in retrieved evidence rather than relying solely on memorized model weights.",
+      "answer": "",
+      "contexts": [],
+      "relevant_keywords": ["non-parametric", "retrieval", "grounded", "hallucination"],
+      "source_paper": "Retrieval-Augmented Generation"
+    },
+    {
+      "sample_id": "eval_004",
+      "question": "What is the role of Reciprocal Rank Fusion (RRF) in hybrid search?",
+      "ground_truth": "RRF combines ranked lists from multiple retrievers such as BM25 and dense vector search using 1 / (k + rank), improving robustness without needing raw score calibration.",
+      "answer": "",
+      "contexts": [],
+      "relevant_keywords": ["reciprocal rank fusion", "bm25", "dense", "rank"],
+      "source_paper": "Hybrid Retrieval"
+    },
+    {
+      "sample_id": "eval_005",
+      "question": "How do cross-encoder rerankers differ from bi-encoder embedding models?",
+      "ground_truth": "Bi-encoders encode query and passage independently for fast vector search, whereas cross-encoders jointly process the query-passage pair with full cross-attention for higher relevance accuracy at greater computational cost.",
+      "answer": "",
+      "contexts": [],
+      "relevant_keywords": ["bi-encoder", "cross-encoder", "cross-attention", "jointly"],
+      "source_paper": "Cross-Encoder Reranking"
+    }
+  ]
+}
